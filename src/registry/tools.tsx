@@ -69,6 +69,12 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../widgets/ImageConverter')),
   },
   {
+    id: 'qr-reader', title: 'QR Code Reader', category: 'image',
+    keywords: ['qr', 'qrcode', 'scan', 'decode', 'barcode', 'photo'],
+    defaultSize: { w: 4, h: 8 }, minSize: { w: 3, h: 6 },
+    component: lazy(() => import('../widgets/QrReader')),
+  },
+  {
     id: 'base64', title: 'Base64 Encoder / Decoder', category: 'utility',
     keywords: ['base64', 'encode', 'decode', 'btoa', 'atob'],
     defaultSize: { w: 4, h: 7 }, minSize: { w: 3, h: 5 },
@@ -91,6 +97,12 @@ export const TOOLS: ToolDefinition[] = [
     keywords: ['jwt', 'token', 'auth', 'decode'],
     defaultSize: { w: 5, h: 9 }, minSize: { w: 3, h: 5 },
     component: lazy(() => import('../widgets/JwtDecoder')),
+  },
+  {
+    id: 'otp-migration', title: 'Google Authenticator Export Decoder', category: 'utility',
+    keywords: ['2fa', 'mfa', 'totp', 'hotp', 'otp', 'authenticator', 'otpauth', 'migration', 'export', 'google'],
+    defaultSize: { w: 5, h: 9 }, minSize: { w: 3, h: 6 },
+    component: lazy(() => import('../widgets/OtpMigrationDecoder')),
   },
   {
     id: 'timestamp-parser', title: 'Unix Timestamp Parser', category: 'utility',

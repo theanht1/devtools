@@ -9,16 +9,17 @@ client-side — no backend, no network calls for the tools themselves.
 
 ## Tools
 
-18 tools across five categories, all searchable from the command palette:
+19 tools across five categories, all searchable from the command palette:
 
 - **Text** — Regex Tester, Text Diff Checker, Word Counter, Generators
   (lorem ipsum, random strings, UUIDs, hashes), Markdown Preview
 - **Web** — HTML Viewer, URL Encoder/Decoder
 - **Coding** — Code Formatter (Prettier: JS/SQL/XML/etc.), JSON Converter
   (JSON ⇄ XML/YAML/CSV)
-- **Image** — Image Resizer, Image Format Converter
+- **Image** — Image Resizer, Image Format Converter, QR Code Reader
 - **Utility** — Base64 Encoder/Decoder, Number Base Converter, Color
-  Converter, JWT Decoder, Unix Timestamp Parser, Cron Expression Parser
+  Converter, JWT Decoder, Google Authenticator Export Decoder, Unix
+  Timestamp Parser, Cron Expression Parser
 
 ## Development
 

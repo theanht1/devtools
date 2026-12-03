@@ -3,8 +3,8 @@ import { render, act } from '@testing-library/react';
 import { TOOLS } from '../registry/tools';
 
 describe('every registered widget renders', () => {
-  it('has 17 tools registered', () => {
-    expect(TOOLS).toHaveLength(17);
+  it('has 19 tools registered', () => {
+    expect(TOOLS).toHaveLength(19);
   });
 
   for (const tool of TOOLS) {
