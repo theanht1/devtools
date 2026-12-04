@@ -1,4 +1,4 @@
-import { decodeMigrationUri, toBase32, toOtpauthUri } from './otpMigration';
+import { decodeMigrationUri, toOtpauthUri } from './otpMigration';
 
 // Minimal protobuf encoder for building MigrationPayload fixtures.
 function varint(n: number): number[] {
@@ -14,7 +14,7 @@ const enc = new TextEncoder();
 const lenField = (field: number, bytes: Uint8Array | number[]) => [...varint(field * 8 + 2), ...varint(bytes.length), ...bytes];
 const intField = (field: number, n: number) => [...varint(field * 8), ...varint(n)];
 
-// "Hello!" + 0xDEADBEEF is the classic RFC-style vector for base32 JBSWY3DPEHPK3PXP.
+// "Hello!" + 0xDEADBEEF encodes to the well-known base32 secret JBSWY3DPEHPK3PXP.
 const SECRET = [...enc.encode('Hello!'), 0xde, 0xad, 0xbe, 0xef];
 
 function account(o: { name: string; issuer?: string; algorithm?: number; digits?: number; type?: number; counter?: number }) {
@@ -40,13 +40,6 @@ function migrationUri(accounts: number[][], batch = { size: 1, index: 0, id: 42 
   const b64 = btoa(String.fromCharCode(...payload));
   return `otpauth-migration://offline?data=${urlEncode ? encodeURIComponent(b64) : b64}`;
 }
-
-describe('toBase32', () => {
-  it('encodes without padding', () => {
-    expect(toBase32(new Uint8Array(SECRET))).toBe('JBSWY3DPEHPK3PXP');
-    expect(toBase32(enc.encode('f'))).toBe('MY');
-  });
-});
 
 describe('decodeMigrationUri', () => {
   it('decodes TOTP and HOTP accounts with their parameters', () => {

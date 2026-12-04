@@ -105,6 +105,12 @@ export const TOOLS: ToolDefinition[] = [
     component: lazy(() => import('../widgets/OtpMigrationDecoder')),
   },
   {
+    id: 'totp', title: 'TOTP Code Generator', category: 'utility',
+    keywords: ['2fa', 'mfa', 'totp', 'otp', 'authenticator', 'otpauth', 'code', 'one-time password'],
+    defaultSize: { w: 4, h: 7 }, minSize: { w: 3, h: 5 },
+    component: lazy(() => import('../widgets/TotpGenerator')),
+  },
+  {
     id: 'timestamp-parser', title: 'Unix Timestamp Parser', category: 'utility',
     keywords: ['unix', 'timestamp', 'epoch', 'date', 'time'],
     defaultSize: { w: 5, h: 8 }, minSize: { w: 3, h: 5 },

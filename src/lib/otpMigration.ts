@@ -1,3 +1,5 @@
+import { toBase32 } from './base32';
+
 // Decoder for Google Authenticator's "Transfer accounts" export:
 //   otpauth-migration://offline?data=<base64 MigrationPayload protobuf>
 
@@ -62,24 +64,6 @@ class ProtoReader {
     else if (wireType === 5) this.pos += 4;
     else throw new Error(`Unsupported protobuf wire type ${wireType}`);
   }
-}
-
-const BASE32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-
-export function toBase32(bytes: Uint8Array): string {
-  let out = '';
-  let buffer = 0;
-  let bits = 0;
-  for (const b of bytes) {
-    buffer = (buffer << 8) | b;
-    bits += 8;
-    while (bits >= 5) {
-      out += BASE32_ALPHABET[(buffer >>> (bits - 5)) & 31];
-      bits -= 5;
-    }
-  }
-  if (bits > 0) out += BASE32_ALPHABET[(buffer << (5 - bits)) & 31];
-  return out;
 }
 
 const utf8 = new TextDecoder();
